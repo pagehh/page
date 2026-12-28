@@ -6,6 +6,15 @@ export const ADMIN_PASSCODE_SESSION_KEY = 'site-admin-active-passcode'
 
 export type SyncMode = 'checking' | 'local-file' | 'browser-only'
 
+export function resolveAssetUrl(p?: string): string {
+  if (!p) return ''
+  if (/^https?:\/\/|^data:|^mailto:|^#/i.test(p)) return p
+  const base = import.meta.env.BASE_URL || '/'
+  if (base !== '/' && p.startsWith(base)) return p
+  const clean = p.replace(/^\/+/, '')
+  return `${base.endsWith('/') ? base : `${base}/`}${clean}`
+}
+
 function normalizeContent(raw: Partial<SiteContent> | null | undefined): SiteContent {
   if (!raw || typeof raw !== 'object') return DEFAULT_SITE_CONTENT
   return {
@@ -77,7 +86,7 @@ export function useSiteContent() {
       }
 
       try {
-        const res = await fetch(`/data/site-content.json?_t=${Date.now()}`, {
+        const res = await fetch(`${resolveAssetUrl('data/site-content.json')}?_t=${Date.now()}`, {
           cache: 'no-store',
         })
         if (res.ok) {

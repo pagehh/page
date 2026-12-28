@@ -1,5 +1,6 @@
 import { useRef, useState, type MouseEvent } from 'react'
 import { motion } from 'framer-motion'
+import { resolveAssetUrl } from '../hooks/useSiteContent'
 
 interface EditorialAvatarProps {
   imageUrl?: string
@@ -86,7 +87,7 @@ export function EditorialAvatar({ imageUrl, name }: EditorialAvatarProps) {
       >
         {imageUrl ? (
           <img
-            src={imageUrl}
+            src={resolveAssetUrl(imageUrl)}
             alt={name}
             className="h-full w-full object-cover"
           />

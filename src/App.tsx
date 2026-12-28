@@ -18,7 +18,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import type { BlogPost, ProjectItem, PublicationItem } from './data/siteData'
-import { useSiteContent } from './hooks/useSiteContent'
+import { resolveAssetUrl, useSiteContent } from './hooks/useSiteContent'
 import { MagneticCursor } from './components/MagneticCursor'
 import { HeroCanvas } from './components/HeroCanvas'
 import { EditorialAvatar } from './components/EditorialAvatar'
@@ -778,7 +778,7 @@ export default function App() {
                     </button>
                     {pub.links.pdf && (
                       <a
-                        href={pub.links.pdf}
+                        href={resolveAssetUrl(pub.links.pdf)}
                         target="_blank"
                         rel="noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-1.5 font-mono text-[11px] text-ink-muted transition hover:border-accent/60 hover:text-ink"
