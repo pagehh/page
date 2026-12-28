@@ -1,0 +1,14 @@
+services:
+  personal-site:
+    build: .
+    container_name: personal-site
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      # 建议部署前修改为你自己的后台管理口令
+      - ADMIN_PASSCODE=123456
+    volumes:
+      # 持久化保存线上后台修改的 JSON 与上传的头像/PDF 文件
+      - ./storage:/app/storage
