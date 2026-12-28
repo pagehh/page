@@ -1,5 +1,6 @@
-import { motion, useScroll, useSpring } from 'framer-motion'
-import { Command, Moon, Settings2, Sun } from 'lucide-react'
+import { useState } from 'react'
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
+import { Command, Menu, Moon, Settings2, Sun, X } from 'lucide-react'
 
 interface NavbarProps {
   brand: string
@@ -16,6 +17,7 @@ const NAV_ITEMS = [
   { id: 'projects', label: '作品' },
   { id: 'publications', label: '论文' },
   { id: 'writing', label: '笔记' },
+  { id: 'life', label: '生活' },
 ]
 
 export function Navbar({
@@ -27,12 +29,22 @@ export function Navbar({
   onOpenPalette,
   onOpenAdmin,
 }: NavbarProps) {
+  const [mobileOpen, setMobileOpen] = useState(false)
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 260,
     damping: 32,
     restDelta: 0.001,
   })
+
+  const jumpTo = (id: string) => {
+    const target = document.getElementById(id)
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      window.history.replaceState(null, '', `#${id}`)
+    }
+    setMobileOpen(false)
+  }
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 px-4 pt-4 pointer-events-none">
@@ -50,6 +62,7 @@ export function Navbar({
           {brand}
         </a>
 
+        {/* Desktop pill nav */}
         <nav
           aria-label="主导航"
           className="pointer-events-auto glass-panel hidden md:flex items-center gap-1 rounded-full border border-line/80 p-1.5 shadow-sm"
@@ -60,6 +73,10 @@ export function Navbar({
               <a
                 key={item.id}
                 href={`#${item.id}`}
+                onClick={(e) => {
+                  e.preventDefault()
+                  jumpTo(item.id)
+                }}
                 className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   isActive ? 'text-ink' : 'text-ink-muted hover:text-ink'
                 }`}
@@ -114,8 +131,54 @@ export function Navbar({
               <Moon className="h-3.5 w-3.5" />
             )}
           </button>
+
+          {/* Mobile menu toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            className="glass-panel flex h-8 w-8 items-center justify-center rounded-full border border-line/80 text-ink-muted shadow-sm transition hover:border-accent/60 hover:text-ink md:hidden"
+            aria-label="展开导航菜单"
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile floating nav drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.nav
+            aria-label="移动端导航"
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.18 }}
+            className="pointer-events-auto glass-panel mx-auto mt-3 flex max-w-5xl flex-wrap items-center justify-center gap-2 rounded-2xl border border-line/80 p-3 shadow-lg md:hidden"
+          >
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    jumpTo(item.id)
+                  }}
+                  className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                    isActive
+                      ? 'bg-accent text-paper dark:text-obsidian'
+                      : 'border border-line/70 bg-surface/70 text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              )
+            })}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   )
 }

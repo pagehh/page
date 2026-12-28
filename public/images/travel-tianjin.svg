@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#172554"/>
+      <stop offset="52%" stop-color="#0f766e"/>
+      <stop offset="85%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fed7aa"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f3d4c"/>
+      <stop offset="100%" stop-color="#091520"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="340" fill="url(#sky)"/>
+  <circle cx="560" cy="240" r="64" fill="#fef3c7" opacity="0.88"/>
+  <circle cx="560" cy="240" r="98" fill="#fbbf24" opacity="0.22"/>
+  <!-- Ferris wheel silhouette (Tianjin Eye) -->
+  <g stroke="#0f172a" stroke-width="5" fill="none" opacity="0.85">
+    <circle cx="400" cy="225" r="95"/>
+    <circle cx="400" cy="225" r="78" stroke-width="2"/>
+    <line x1="400" y1="130" x2="400" y2="320" stroke-width="1.5"/>
+    <line x1="305" y1="225" x2="495" y2="225" stroke-width="1.5"/>
+    <line x1="333" y1="158" x2="467" y2="292" stroke-width="1.5"/>
+    <line x1="467" y1="158" x2="333" y2="292" stroke-width="1.5"/>
+    <path d="M350 340 L400 225 L450 340" stroke-width="6"/>
+  </g>
+  <!-- Skyline -->
+  <path d="M0 340 L0 285 L55 285 L55 250 L105 250 L105 295 L165 295 L165 268 L220 268 L220 305 L580 305 L580 260 L640 260 L640 280 L710 280 L710 245 L765 245 L765 295 L800 295 L800 340 Z" fill="#0f172a"/>
+  <!-- River & reflections -->
+  <rect y="340" width="800" height="180" fill="url(#water)"/>
+  <g fill="#fbbf24" opacity="0.35">
+    <rect x="520" y="362" width="82" height="4" rx="2"/>
+    <rect x="535" y="382" width="60" height="3" rx="1.5"/>
+    <rect x="510" y="405" width="95" height="3" rx="1.5"/>
+    <rect x="545" y="432" width="46" height="3" rx="1.5"/>
+    <rect x="355" y="370" width="90" height="3" rx="1.5" fill="#2dd4bf" opacity="0.5"/>
+    <rect x="370" y="396" width="62" height="2.5" rx="1.2" fill="#2dd4bf" opacity="0.4"/>
+  </g>
+  <text x="36" y="486" fill="#e2e8f0" font-family="monospace" font-size="14" letter-spacing="3" opacity="0.72">TIANJIN · HAIHE DUSK</text>
+</svg>

@@ -28,6 +28,8 @@ function normalizeContent(raw: Partial<SiteContent> | null | undefined): SiteCon
       ? raw.publications
       : DEFAULT_SITE_CONTENT.publications,
     posts: Array.isArray(raw.posts) ? raw.posts : DEFAULT_SITE_CONTENT.posts,
+    travels: Array.isArray(raw.travels) ? raw.travels : DEFAULT_SITE_CONTENT.travels,
+    moments: Array.isArray(raw.moments) ? raw.moments : DEFAULT_SITE_CONTENT.moments,
   }
 }
 

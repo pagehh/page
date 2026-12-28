@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e6efed"/>
+      <stop offset="60%" stop-color="#c8ddd9"/>
+      <stop offset="100%" stop-color="#8ab3ad"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#mist)"/>
+  <circle cx="210" cy="145" r="48" fill="#ffffff" opacity="0.72"/>
+  <path d="M0 320 Q160 225 320 280 T650 245 T800 275 L800 520 L0 520 Z" fill="#134e4a" opacity="0.22"/>
+  <path d="M0 355 Q240 285 480 330 T800 315 L800 520 L0 520 Z" fill="#0f766e" opacity="0.35"/>
+  <!-- Arch bridge -->
+  <path d="M260 390 Q400 320 540 390 L540 412 L485 412 Q400 368 315 412 L260 412 Z" fill="#134e4a"/>
+  <rect y="405" width="800" height="115" fill="#0d4b47" opacity="0.52"/>
+  <ellipse cx="400" cy="438" rx="95" ry="12" fill="#ffffff" opacity="0.22"/>
+  <text x="36" y="488" fill="#f0fdfa" font-family="monospace" font-size="14" letter-spacing="3" opacity="0.85">HANGZHOU · WEST LAKE MIST</text>
+</svg>

@@ -104,12 +104,46 @@ export interface BlogPost {
   sections: PostSection[]
 }
 
+export interface TravelPhoto {
+  url: string
+  caption?: string
+}
+
+export interface TravelSpot {
+  id: string
+  city: string
+  province: string
+  country: string
+  countryLabel: string
+  lng: number
+  lat: number
+  date: string
+  tag: string
+  note: string
+  photos: TravelPhoto[]
+}
+
+export interface LifeMoment {
+  id: string
+  kind: '摄影' | '音乐' | '日常'
+  title: string
+  subtitle: string
+  date: string
+  location?: string
+  note: string
+  imageUrl?: string
+  link?: string
+  tags: string[]
+}
+
 export interface SiteContent {
   profile: SiteProfile
   timeline: TimelineItem[]
   projects: ProjectItem[]
   publications: PublicationItem[]
   posts: BlogPost[]
+  travels: TravelSpot[]
+  moments: LifeMoment[]
 }
 
 export const ACCENT_PRESETS = [
@@ -449,6 +483,128 @@ window.addEventListener('keydown', (e) => {
           ],
         },
       ],
+    },
+  ],
+  travels: [
+    {
+      id: 'spot-tianjin',
+      city: '天津',
+      province: '天津市',
+      country: 'China',
+      countryLabel: '中国',
+      lng: 117.2,
+      lat: 39.08,
+      date: '2024 — 至今',
+      tag: '求学常驻',
+      note: '在北洋园与卫津路之间往返的日子。傍晚沿着海河散步，看着摩天轮与晚霞倒映在水面，是写完代码后最放松的时刻。',
+      photos: [
+        { url: '/images/travel-tianjin.svg', caption: '海河日落与摩天轮倒影（示例，可在后台替换真实照片）' },
+      ],
+    },
+    {
+      id: 'spot-beijing',
+      city: '北京',
+      province: '北京市',
+      country: 'China',
+      countryLabel: '中国',
+      lng: 116.4,
+      lat: 39.9,
+      date: '2025-10',
+      tag: '秋日漫游',
+      note: '从天津坐半小时城际去北京看秋天的银杏和红墙，顺便逛了几场学术交流与独立摄影展。',
+      photos: [
+        { url: '/images/travel-beijing.svg', caption: '深秋古建剪影（示例，可在后台替换真实照片）' },
+      ],
+    },
+    {
+      id: 'spot-qingdao',
+      city: '青岛',
+      province: '山东省',
+      country: 'China',
+      countryLabel: '中国',
+      lng: 120.38,
+      lat: 36.07,
+      date: '2025-07',
+      tag: '海滨采风',
+      note: '带着相机沿着海岸线走了一整天，傍晚海风和灯塔的光线特别温柔，顺手拍了不少海事与船只素材。',
+      photos: [
+        { url: '/images/travel-qingdao.svg', caption: '黄昏海岸与灯塔（示例，可在后台替换真实照片）' },
+      ],
+    },
+    {
+      id: 'spot-hangzhou',
+      city: '杭州',
+      province: '浙江省',
+      country: 'China',
+      countryLabel: '中国',
+      lng: 120.15,
+      lat: 30.28,
+      date: '2025-04',
+      tag: '江南微雨',
+      note: '清晨烟雨里的西湖最安静，沿着苏堤慢走听耳机里的器乐，整座城市像一幅淡墨画。',
+      photos: [
+        { url: '/images/travel-hangzhou.svg', caption: '西湖烟雨长桥（示例，可在后台替换真实照片）' },
+      ],
+    },
+    {
+      id: 'spot-tokyo',
+      city: '东京',
+      province: 'Kanto',
+      country: 'Japan',
+      countryLabel: '日本',
+      lng: 139.69,
+      lat: 35.69,
+      date: '2026-02',
+      tag: '国际交流（示例）',
+      note: '切换到世界地图可以看到海外足迹点亮效果。你可以在后台随意增删任意国内或海外城市。',
+      photos: [
+        { url: '/images/travel-qingdao.svg', caption: '东京湾夜色印象（示例）' },
+      ],
+    },
+  ],
+  moments: [
+    {
+      id: 'moment-photo-1',
+      kind: '摄影',
+      title: '海河蓝调时刻',
+      subtitle: '35mm · f/2.0 · ISO 200',
+      date: '2026-11-12',
+      location: '天津 · 海河',
+      note: '日落后十五分钟的蓝调天空与桥灯暖光刚好撞在一起，按完快门站在风里看了很久。',
+      imageUrl: '/images/travel-tianjin.svg',
+      tags: ['扫街', '蓝调时刻'],
+    },
+    {
+      id: 'moment-music-1',
+      kind: '音乐',
+      title: '深夜写代码循环歌单 · Lo-Fi & Post-Rock',
+      subtitle: '坂本龙一 / 落日飞车 / Toe',
+      date: '2026-12-05',
+      location: '实验室工位',
+      note: '调参和改论文的时候最适合纯器乐与温暖的合成器氛围，安静又不催眠。',
+      link: 'https://music.163.com',
+      tags: ['单曲循环', '器乐'],
+    },
+    {
+      id: 'moment-photo-2',
+      kind: '摄影',
+      title: '雨后西湖的一帧留白',
+      subtitle: '50mm · f/2.8 · ISO 100',
+      date: '2025-04-19',
+      location: '杭州 · 西湖',
+      note: '雾气把远山压成了三层淡淡的灰绿，刚好契合我喜欢的克制审美。',
+      imageUrl: '/images/travel-hangzhou.svg',
+      tags: ['胶片感', '风景'],
+    },
+    {
+      id: 'moment-daily-1',
+      kind: '日常',
+      title: '给个人主页搭一套自己的数字生活档案',
+      subtitle: '生活切片 · 慢记录',
+      date: '2026-12-28',
+      location: '天津',
+      note: '除了论文和代码，也想把走过的城市、拍下的光影和循环的音乐留在一个完全属于自己的角落。',
+      tags: ['碎碎念', '数字花园'],
     },
   ],
 }

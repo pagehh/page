@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowDown,
@@ -25,12 +25,23 @@ import { EditorialAvatar } from './components/EditorialAvatar'
 import { Navbar } from './components/Navbar'
 import { CommandPalette } from './components/CommandPalette'
 import { SpotlightCard } from './components/SpotlightCard'
-import { AdminDashboard } from './components/AdminDashboard'
 import {
   BibtexModal,
   PostReaderModal,
   ProjectModal,
 } from './components/DetailModals'
+
+const PersonalLifeSection = lazy(() =>
+  import('./components/PersonalLifeSection').then((m) => ({
+    default: m.PersonalLifeSection,
+  })),
+)
+
+const AdminDashboard = lazy(() =>
+  import('./components/AdminDashboard').then((m) => ({
+    default: m.AdminDashboard,
+  })),
+)
 
 const PUB_TYPES = ['全部', 'Conference', 'Journal', 'Preprint'] as const
 
@@ -81,7 +92,7 @@ export default function App() {
     resetContent,
   } = useSiteContent()
 
-  const { profile, timeline, projects, publications, posts } = content
+  const { profile, timeline, projects, publications, posts, travels, moments } = content
 
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     if (typeof window === 'undefined') return 'light'
@@ -195,7 +206,7 @@ export default function App() {
 
   useEffect(() => {
     if (isAdmin) return
-    const ids = ['about', 'projects', 'publications', 'writing']
+    const ids = ['about', 'projects', 'publications', 'writing', 'life']
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -264,19 +275,27 @@ export default function App() {
   if (isAdmin) {
     return (
       <>
-        <AdminDashboard
-          content={content}
-          syncMode={syncMode}
-          saving={saving}
-          lastSavedAt={lastSavedAt}
-          theme={theme}
-          onToggleTheme={toggleTheme}
-          onSaveContent={saveContent}
-          onUploadAvatar={uploadAvatar}
-          onResetContent={resetContent}
-          onExit={exitAdmin}
-          onNotify={showToast}
-        />
+        <Suspense
+          fallback={
+            <div className="flex min-h-screen items-center justify-center font-mono text-xs text-ink-muted">
+              正在加载管理后台...
+            </div>
+          }
+        >
+          <AdminDashboard
+            content={content}
+            syncMode={syncMode}
+            saving={saving}
+            lastSavedAt={lastSavedAt}
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onSaveContent={saveContent}
+            onUploadAvatar={uploadAvatar}
+            onResetContent={resetContent}
+            onExit={exitAdmin}
+            onNotify={showToast}
+          />
+        </Suspense>
         <AnimatePresence>
           {toast && (
             <motion.div
@@ -489,6 +508,14 @@ export default function App() {
                 <ArrowDown className="h-3.5 w-3.5 text-accent" />
                 <span>浏览作品、论文与笔记</span>
               </a>
+              <span className="opacity-30">/</span>
+              <a
+                href="#life"
+                className="inline-flex items-center gap-1.5 transition hover:text-ink"
+              >
+                <MapPin className="h-3.5 w-3.5 text-accent-warm" />
+                <span>足迹地图与生活</span>
+              </a>
             </div>
 
             <button
@@ -550,55 +577,70 @@ export default function App() {
             </SpotlightCard>
 
             {profile.stack.length > 0 && (
-              <div className="overflow-hidden rounded-2xl border border-line/80 bg-surface/80 py-4 md:col-span-12">
-                <div className="animate-marquee gap-3">
-                  {[...profile.stack, ...profile.stack].map((item, i) => (
-                    <span
-                      key={`${item}-${i}`}
-                      className="mx-1.5 whitespace-nowrap rounded-full border border-line bg-surface-elevated px-4 py-1.5 font-mono text-xs text-ink-muted transition hover:border-accent/60 hover:text-accent"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
+              <div className="overflow-hidden rounded-2xl border border-line/80 bg-surface/80 px-5 py-4 md:col-span-12">
+                {profile.stack.length > 6 ? (
+                  <div className="animate-marquee gap-3">
+                    {[...profile.stack, ...profile.stack].map((item, i) => (
+                      <span
+                        key={`${item}-${i}`}
+                        className="mx-1.5 whitespace-nowrap rounded-full border border-line bg-surface-elevated px-4 py-1.5 font-mono text-xs text-ink-muted transition hover:border-accent/60 hover:text-accent"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap items-center justify-center gap-2.5">
+                    {profile.stack.map((item, i) => (
+                      <span
+                        key={`${item}-${i}`}
+                        className="whitespace-nowrap rounded-full border border-line bg-surface-elevated px-4 py-1.5 font-mono text-xs text-ink-muted transition hover:border-accent/60 hover:text-accent"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
-            <SpotlightCard className="p-7 md:col-span-12">
-              <div className="mb-6 font-mono text-xs uppercase tracking-widest text-ink-muted">
-                Timeline · 教育与实践轨迹
-              </div>
-              <div className="grid gap-6 md:grid-cols-3">
-                {timeline.map((item) => (
-                  <div
-                    key={item.id}
-                    className="relative flex flex-col justify-between rounded-2xl border border-line/70 bg-surface-elevated/50 p-5"
-                  >
-                    <div>
-                      <div className="mb-2 flex items-center justify-between font-mono text-[11px]">
-                        <span className="text-accent">{item.period}</span>
-                        <span className="text-ink-muted">{item.location}</span>
+            {timeline.length > 0 && (
+              <SpotlightCard className="p-7 md:col-span-12">
+                <div className="mb-6 font-mono text-xs uppercase tracking-widest text-ink-muted">
+                  Timeline · 教育与实践轨迹
+                </div>
+                <div className="grid gap-6 md:grid-cols-3">
+                  {timeline.map((item) => (
+                    <div
+                      key={item.id}
+                      className="relative flex flex-col justify-between rounded-2xl border border-line/70 bg-surface-elevated/50 p-5"
+                    >
+                      <div>
+                        <div className="mb-2 flex items-center justify-between font-mono text-[11px]">
+                          <span className="text-accent">{item.period}</span>
+                          <span className="text-ink-muted">{item.location}</span>
+                        </div>
+                        <h3 className="font-serif text-base font-semibold text-ink">
+                          {item.role}
+                        </h3>
+                        <div className="mt-0.5 text-xs text-ink-muted">{item.org}</div>
+                        <p className="mt-3 text-xs leading-6 text-ink/85">{item.summary}</p>
                       </div>
-                      <h3 className="font-serif text-base font-semibold text-ink">
-                        {item.role}
-                      </h3>
-                      <div className="mt-0.5 text-xs text-ink-muted">{item.org}</div>
-                      <p className="mt-3 text-xs leading-6 text-ink/85">{item.summary}</p>
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {item.tags.map((t) => (
+                          <span
+                            key={t}
+                            className="rounded-full border border-line px-2.5 py-0.5 font-mono text-[10px] text-ink-muted"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {item.tags.map((t) => (
-                        <span
-                          key={t}
-                          className="rounded-full border border-line px-2.5 py-0.5 font-mono text-[10px] text-ink-muted"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </SpotlightCard>
+                  ))}
+                </div>
+              </SpotlightCard>
+            )}
           </div>
         </section>
 
@@ -863,6 +905,28 @@ export default function App() {
               </SpotlightCard>
             ))}
           </div>
+        </section>
+
+        {/* PERSONAL LIFE — TRAVEL MAP + MOMENTS */}
+        <section id="life" className="scroll-mt-28">
+          <SectionHeader
+            index="05"
+            title="个人生活"
+            subtitle="在代码与论文之外，记录走过的山海城市、光影定格与单曲循环。"
+          />
+          <Suspense
+            fallback={
+              <div className="rounded-3xl border border-line/80 bg-surface/80 py-20 text-center font-mono text-xs text-ink-muted">
+                正在加载足迹地图...
+              </div>
+            }
+          >
+            <PersonalLifeSection
+              travels={travels}
+              moments={moments}
+              theme={theme}
+            />
+          </Suspense>
         </section>
       </main>
 

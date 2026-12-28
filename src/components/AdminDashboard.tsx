@@ -4,12 +4,14 @@ import {
   ArrowLeft,
   BookOpen,
   Briefcase,
+  Camera,
   CheckCircle2,
   Database,
   FileText,
   FolderKanban,
   HardDrive,
   Lock,
+  MapPin,
   Moon,
   Settings,
   Sun,
@@ -28,8 +30,17 @@ import {
   SettingsManager,
   TimelineManager,
 } from './admin/AdminSections'
+import { MomentsManager, TravelsManager } from './admin/LifeAdminEditors'
 
-type AdminTab = 'profile' | 'timeline' | 'projects' | 'publications' | 'posts' | 'settings'
+type AdminTab =
+  | 'profile'
+  | 'timeline'
+  | 'projects'
+  | 'publications'
+  | 'posts'
+  | 'travels'
+  | 'moments'
+  | 'settings'
 
 const PASSCODE_STORAGE = 'site-admin-passcode'
 const SESSION_UNLOCK_KEY = 'site-admin-unlocked'
@@ -56,6 +67,8 @@ const TABS: { id: AdminTab; label: string; icon: typeof User }[] = [
   { id: 'projects', label: '精选作品集', icon: FolderKanban },
   { id: 'publications', label: '论文与研究', icon: FileText },
   { id: 'posts', label: '博客与笔记', icon: BookOpen },
+  { id: 'travels', label: '足迹地图', icon: MapPin },
+  { id: 'moments', label: '生活瞬间', icon: Camera },
   { id: 'settings', label: '备份与安全', icon: Settings },
 ]
 
@@ -263,7 +276,11 @@ export function AdminDashboard({
                     ? content.publications.length
                     : tab.id === 'posts'
                       ? content.posts.length
-                      : null
+                      : tab.id === 'travels'
+                        ? content.travels.length
+                        : tab.id === 'moments'
+                          ? content.moments.length
+                          : null
 
             return (
               <button
@@ -347,6 +364,28 @@ export function AdminDashboard({
               onChange={async (posts) => {
                 await onSaveContent((prev) => ({ ...prev, posts }))
               }}
+              onNotify={onNotify}
+            />
+          )}
+
+          {activeTab === 'travels' && (
+            <TravelsManager
+              items={content.travels}
+              onChange={async (travels) => {
+                await onSaveContent((prev) => ({ ...prev, travels }))
+              }}
+              onUploadFile={onUploadAvatar}
+              onNotify={onNotify}
+            />
+          )}
+
+          {activeTab === 'moments' && (
+            <MomentsManager
+              items={content.moments}
+              onChange={async (moments) => {
+                await onSaveContent((prev) => ({ ...prev, moments }))
+              }}
+              onUploadFile={onUploadAvatar}
               onNotify={onNotify}
             />
           )}

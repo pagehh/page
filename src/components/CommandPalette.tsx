@@ -6,6 +6,7 @@ import {
   Code2,
   Copy,
   FileText,
+  MapPin,
   Moon,
   Search,
   Settings2,
@@ -91,6 +92,14 @@ export function CommandPalette({
         sublabel: '文章 · 笔记阅读器',
         icon: BookOpen,
         action: () => jump('writing'),
+      },
+      {
+        id: 'nav-life',
+        group: '快速跳转',
+        label: '个人生活与足迹地图',
+        sublabel: '中国/世界足迹 · 摄影 · 音乐',
+        icon: MapPin,
+        action: () => jump('life'),
       },
       ...content.projects.map((p) => ({
         id: `proj-${p.id}`,

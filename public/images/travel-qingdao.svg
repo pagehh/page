@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="coast" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#155e75"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#coast)"/>
+  <circle cx="615" cy="135" r="42" fill="#fef08a" opacity="0.9"/>
+  <!-- Lighthouse -->
+  <path d="M195 365 L210 215 L238 215 L253 365 Z" fill="#f8fafc"/>
+  <rect x="206" y="250" width="36" height="22" fill="#f59e0b"/>
+  <rect x="201" y="300" width="46" height="24" fill="#f59e0b"/>
+  <rect x="208" y="190" width="32" height="25" fill="#0f172a"/>
+  <polygon points="224,165 204,190 244,190" fill="#f59e0b"/>
+  <!-- Light beam -->
+  <polygon points="240,202 800,110 800,265" fill="#fef08a" opacity="0.14"/>
+  <!-- Cliff & ocean -->
+  <path d="M0 375 Q170 340 315 395 L800 395 L800 520 L0 520 Z" fill="#082f49"/>
+  <path d="M0 430 Q180 415 360 432 T800 428 L800 520 L0 520 Z" fill="#0c4a6e" opacity="0.7"/>
+  <text x="36" y="488" fill="#ccfbf1" font-family="monospace" font-size="14" letter-spacing="3" opacity="0.85">QINGDAO · COASTAL LIGHT</text>
+</svg>
