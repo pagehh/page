@@ -321,11 +321,15 @@
       "lat": 39.08,
       "date": "2024 — 至今",
       "tag": "求学常驻",
-      "note": "在北洋园与卫津路之间往返的日子。傍晚沿着海河散步，看着摩天轮与晚霞倒映在水面，是写完代码后最放松的时刻。",
+      "note": "在天津求学与科研的日子。夜晚沿着海河看天津之眼的蓝色倒影，记录校园与城市的日常切片。",
       "photos": [
         {
-          "url": "/images/travel-tianjin.svg",
-          "caption": "海河日落与摩天轮倒影（示例，可在后台替换真实照片）"
+          "url": "/uploads/travel/tianjin-1.jpg",
+          "caption": "海河夜景与天津之眼"
+        },
+        {
+          "url": "/uploads/travel/tianjin-2.jpg",
+          "caption": "校园草坪与毕业季"
         }
       ]
     },
@@ -337,67 +341,193 @@
       "countryLabel": "中国",
       "lng": 116.4,
       "lat": 39.9,
-      "date": "2025-10",
-      "tag": "秋日漫游",
-      "note": "从天津坐半小时城际去北京看秋天的银杏和红墙，顺便逛了几场学术交流与独立摄影展。",
+      "date": "2025-12",
+      "tag": "冬日漫游",
+      "note": "从天津坐城际去北京过冬，逛了故宫红墙，也感受了环球影城的圣诞夜色灯光。",
       "photos": [
         {
-          "url": "/images/travel-beijing.svg",
-          "caption": "深秋古建剪影（示例，可在后台替换真实照片）"
+          "url": "/uploads/travel/beijing-1.jpg",
+          "caption": "北京环球影城冬日夜景"
+        },
+        {
+          "url": "/uploads/travel/beijing-2.jpg",
+          "caption": "故宫红墙与铜龟"
         }
       ]
     },
     {
-      "id": "spot-qingdao",
-      "city": "青岛",
-      "province": "山东省",
+      "id": "spot-hongkong",
+      "city": "香港",
+      "province": "香港特别行政区",
       "country": "China",
       "countryLabel": "中国",
-      "lng": 120.38,
-      "lat": 36.07,
+      "lng": 114.17,
+      "lat": 22.32,
       "date": "2025-07",
-      "tag": "海滨采风",
-      "note": "带着相机沿着海岸线走了一整天，傍晚海风和灯塔的光线特别温柔，顺手拍了不少海事与船只素材。",
+      "tag": "海港城市",
+      "note": "盛夏的维多利亚港，摩天轮与层叠的港岛天际线在海风里格外有电影感。",
       "photos": [
         {
-          "url": "/images/travel-qingdao.svg",
-          "caption": "黄昏海岸与灯塔（示例，可在后台替换真实照片）"
+          "url": "/uploads/travel/hongkong-1.jpg",
+          "caption": "维多利亚港与中环摩天轮"
+        },
+        {
+          "url": "/uploads/travel/hongkong-2.jpg",
+          "caption": "维港天际线与海面游艇"
         }
       ]
     },
     {
-      "id": "spot-hangzhou",
-      "city": "杭州",
-      "province": "浙江省",
+      "id": "spot-macau",
+      "city": "澳门",
+      "province": "澳门特别行政区",
       "country": "China",
       "countryLabel": "中国",
-      "lng": 120.15,
-      "lat": 30.28,
-      "date": "2025-04",
-      "tag": "江南微雨",
-      "note": "清晨烟雨里的西湖最安静，沿着苏堤慢走听耳机里的器乐，整座城市像一幅淡墨画。",
+      "lng": 113.54,
+      "lat": 22.19,
+      "date": "2025-07",
+      "tag": "港澳同行",
+      "note": "走过大三巴牌坊的石阶，再逛进威尼斯人的运河拱桥，历史与繁华在咫尺之间交错。",
       "photos": [
         {
-          "url": "/images/travel-hangzhou.svg",
-          "caption": "西湖烟雨长桥（示例，可在后台替换真实照片）"
+          "url": "/uploads/travel/macau-1.jpg",
+          "caption": "大三巴牌坊"
+        },
+        {
+          "url": "/uploads/travel/macau-2.jpg",
+          "caption": "威尼斯人大运河"
         }
       ]
     },
     {
-      "id": "spot-tokyo",
-      "city": "东京",
-      "province": "Kanto",
-      "country": "Japan",
-      "countryLabel": "日本",
-      "lng": 139.69,
-      "lat": 35.69,
-      "date": "2026-02",
-      "tag": "国际交流（示例）",
-      "note": "切换到世界地图可以看到海外足迹点亮效果。你可以在后台随意增删任意国内或海外城市。",
+      "id": "spot-fuzhou",
+      "city": "福州",
+      "province": "福建省",
+      "country": "China",
+      "countryLabel": "中国",
+      "lng": 119.3,
+      "lat": 26.08,
+      "date": "2025-03",
+      "tag": "榕城烟火",
+      "note": "春初的福州温润安静，在三坊七巷看古街灯笼，也漫步在满城垂须的古榕树荫下。",
       "photos": [
         {
-          "url": "/images/travel-qingdao.svg",
-          "caption": "东京湾夜色印象（示例）"
+          "url": "/uploads/travel/fuzhou-1.jpg",
+          "caption": "三坊七巷古街灯笼"
+        },
+        {
+          "url": "/uploads/travel/fuzhou-2.jpg",
+          "caption": "榕城古榕树荫"
+        }
+      ]
+    },
+    {
+      "id": "spot-kaifeng",
+      "city": "开封",
+      "province": "河南省",
+      "country": "China",
+      "countryLabel": "中国",
+      "lng": 114.3,
+      "lat": 34.8,
+      "date": "2025-03",
+      "tag": "汴京宋韵",
+      "note": "登高看宋式绿瓦飞檐，入夜在漫天烟花里感受八朝古都的热烈烟火气。",
+      "photos": [
+        {
+          "url": "/uploads/travel/kaifeng-1.jpg",
+          "caption": "古都宋韵飞檐楼阁"
+        },
+        {
+          "url": "/uploads/travel/kaifeng-2.jpg",
+          "caption": "开封夜色璀璨烟火"
+        }
+      ]
+    },
+    {
+      "id": "spot-xinxiang",
+      "city": "新乡",
+      "province": "河南省",
+      "country": "China",
+      "countryLabel": "中国",
+      "lng": 113.92,
+      "lat": 35.3,
+      "date": "2024-01 — 2025-07",
+      "tag": "青葱记忆",
+      "note": "从冬日师大情人湖畔的大雪纷飞，到夏夜渔人码头的湖畔微风，留着许多难忘的镜头。",
+      "photos": [
+        {
+          "url": "/uploads/travel/xinxiang-1.jpg",
+          "caption": "师大初雪与青蓝单车"
+        },
+        {
+          "url": "/uploads/travel/xinxiang-2.jpg",
+          "caption": "新乡渔人码头夜色"
+        }
+      ]
+    },
+    {
+      "id": "spot-luoyang",
+      "city": "洛阳",
+      "province": "河南省",
+      "country": "China",
+      "countryLabel": "中国",
+      "lng": 112.45,
+      "lat": 34.62,
+      "date": "2024-01",
+      "tag": "古城与雪山",
+      "note": "夜游洛阳古城看满街暖黄灯笼，次日登上老君山金顶，赴一场冬日冰雪雾凇之约。",
+      "photos": [
+        {
+          "url": "/uploads/travel/luoyang-1.jpg",
+          "caption": "洛阳古城暖黄灯笼"
+        },
+        {
+          "url": "/uploads/travel/luoyang-2.jpg",
+          "caption": "老君山冰雪雾凇与金殿飞檐"
+        }
+      ]
+    },
+    {
+      "id": "spot-wuhan",
+      "city": "武汉",
+      "province": "湖北省",
+      "country": "China",
+      "countryLabel": "中国",
+      "lng": 114.3,
+      "lat": 30.59,
+      "date": "2024-01",
+      "tag": "江城冬游",
+      "note": "在长江大桥旁远眺黄鹤楼，穿过绿瓦古朴的武大校园，在东湖畔骑行吹风。",
+      "photos": [
+        {
+          "url": "/uploads/travel/wuhan-1.jpg",
+          "caption": "远眺黄鹤楼"
+        },
+        {
+          "url": "/uploads/travel/wuhan-2.jpg",
+          "caption": "武汉大学绿瓦老斋舍"
+        }
+      ]
+    },
+    {
+      "id": "spot-changsha",
+      "city": "长沙",
+      "province": "湖南省",
+      "country": "China",
+      "countryLabel": "中国",
+      "lng": 112.94,
+      "lat": 28.23,
+      "date": "2024-01",
+      "tag": "星城烟火",
+      "note": "红砖墙上的霓虹灯牌与细雨蒙蒙的岳麓山爱晚亭，一热一静构成了长沙最迷人的底色。",
+      "photos": [
+        {
+          "url": "/uploads/travel/changsha-1.jpg",
+          "caption": "长沙红砖霓虹夜色"
+        },
+        {
+          "url": "/uploads/travel/changsha-2.jpg",
+          "caption": "岳麓山爱晚亭冬韵"
         }
       ]
     }
@@ -406,13 +536,16 @@
     {
       "id": "moment-photo-1",
       "kind": "摄影",
-      "title": "海河蓝调时刻",
-      "subtitle": "35mm · f/2.0 · ISO 200",
-      "date": "2026-11-12",
+      "title": "海河夜色与天津之眼",
+      "subtitle": "夜景记录 · 天津",
+      "date": "2026-12-25",
       "location": "天津 · 海河",
-      "note": "日落后十五分钟的蓝调天空与桥灯暖光刚好撞在一起，按完快门站在风里看了很久。",
-      "imageUrl": "/images/travel-tianjin.svg",
-      "tags": ["扫街", "蓝调时刻"]
+      "note": "蓝调夜空与海河水面上的摩天轮倒影交织在一起，是天津夜晚最具辨识度的风景。",
+      "imageUrl": "/uploads/travel/tianjin-1.jpg",
+      "tags": [
+        "夜景",
+        "城市风光"
+      ]
     },
     {
       "id": "moment-music-1",
@@ -423,18 +556,24 @@
       "location": "实验室工位",
       "note": "调参和改论文的时候最适合纯器乐与温暖的合成器氛围，安静又不催眠。",
       "link": "https://music.163.com",
-      "tags": ["单曲循环", "器乐"]
+      "tags": [
+        "单曲循环",
+        "器乐"
+      ]
     },
     {
       "id": "moment-photo-2",
       "kind": "摄影",
-      "title": "雨后西湖的一帧留白",
-      "subtitle": "50mm · f/2.8 · ISO 100",
-      "date": "2025-04-19",
-      "location": "杭州 · 西湖",
-      "note": "雾气把远山压成了三层淡淡的灰绿，刚好契合我喜欢的克制审美。",
-      "imageUrl": "/images/travel-hangzhou.svg",
-      "tags": ["胶片感", "风景"]
+      "title": "岳麓山爱晚亭冬韵",
+      "subtitle": "雾色古亭 · 长沙",
+      "date": "2024-01-30",
+      "location": "长沙 · 岳麓山",
+      "note": "冬日微雨里古树掩映着碧瓦红柱，镜头里自带一层克制的水墨滤镜。",
+      "imageUrl": "/uploads/travel/changsha-2.jpg",
+      "tags": [
+        "古建",
+        "风景"
+      ]
     },
     {
       "id": "moment-daily-1",
@@ -444,7 +583,10 @@
       "date": "2026-12-28",
       "location": "天津",
       "note": "除了论文和代码，也想把走过的城市、拍下的光影和循环的音乐留在一个完全属于自己的角落。",
-      "tags": ["碎碎念", "数字花园"]
+      "tags": [
+        "碎碎念",
+        "数字花园"
+      ]
     }
   ]
 }
